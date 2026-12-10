@@ -1,0 +1,197 @@
+/*Remove os espaçamentos padrões do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Paleta de cores suaves e padronizadas */
+:root {
+    --fundo: #18141F;
+    --calculadora: #241E2E;
+    --visor: #30283C;
+    --botao: #44394F;
+    --funcao: #B8A7CE;
+    --operador: #D6C3A5;
+    --texto: #F0ECF5;
+    --secundario: #B8A7CE; 
+}
+
+/* Estilização e centralização da página */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #18141F,
+        #241E2E,
+        #30283C
+    );
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Define a largura máxima da aplicação */
+.container {
+    width: 100%;
+    max-width: 380px;
+}
+
+/* Estilização do cabeçalho */
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Título principal */
+header h1 {
+    font-size: 36px;
+    color: var(--funcao);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+/* Subtítulo da aplicação */
+header p {
+    color: var(--secundario);
+    font-size: 15px;
+}
+
+/* Estrutura visual da calculadora */
+.calculadora {
+    background-color: var(--calculadora);
+    padding: 20px;
+    border-radius: 24px;
+    border: 1px solid #44394F;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Visor responsável por apresentar os cálculos */
+.visor {
+    background-color: var(--visor);
+    min-height: 110px;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: right;
+    overflow: hidden;
+}
+
+/* Exibe a operação matemática selecionada */
+#operacao {
+    color: var(--secundario);
+    font-size: 16px;
+    min-height: 20px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+/*Exibe os números e resultados */
+#resultado {
+    color: var(--texto);
+    font-size: 40px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* Organiza os botões em quatro colunas */
+.botoes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* Estilizaçao geral dos botões numéricos */
+button {
+    background-color: var(--botao);
+    color: var(--texto);
+    border: none;
+    border-radius: 14px;
+    height: 65px;
+    font-size: 24px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+}
+
+/* Efeito suave ao passar o mouse */
+button:hover {
+    filter: brightness(1.1);
+}
+
+/* Efeito visual ao pressionar um botão */
+button:active {
+    transform: scale(0.94);
+}
+
+/* Destaque para navegação pelo teclado */
+button:focus-visible {
+    outline: 2px solid var(--funcao);
+    outline-offset: 3px;
+}
+
+/* Botões especiais: limpar,  sinal e porcentagem */
+.funcao {
+    background-color: var(--funcao);
+    color: #241E2E;
+}
+
+/* Botões das operações matemáticas */
+.operador {
+    background-color: var(--operador);
+    color: #241E2E;
+}
+
+/* Faz o botão zero ocupar duas colunas */
+.zero {
+    grid-column: span 2;
+}
+
+/* Estilização do rodapé */
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--secundario);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Responsividade para dispositivos móveis */
+@media (max-width: 480px) {
+
+    body {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    .calculadora {
+        padding: 15px;
+    }
+
+    .botoes {
+        gap: 8px;
+    }
+    
+    button {
+        height: 58px;
+        font-size: 21px;
+    }
+
+    #resultado {
+        font-size: 34px;
+    }
+
+    .visor {
+        min-height: 95px;
+        padding: 15px;
+    }
+}
